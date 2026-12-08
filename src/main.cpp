@@ -29,19 +29,8 @@ class $modify(ShaderLayer) {
         m_state.m_pixelateTargetX /= CCDirector::get()->getContentScaleFactor();
         m_state.m_pixelateTargetY /= CCDirector::get()->getContentScaleFactor();
 
-        // camera rotation fix
-        CCNode* robTopsEpicNode = m_state.m_blurRefChannel < 2 ?
-            m_gameLayer->m_unknownE90 : m_gameLayer->m_unknownE98;
-        float rot = robTopsEpicNode->getRotation();
-        robTopsEpicNode->setRotation(0.f);
-
-        auto res = ShaderLayer::prepareTargetContainer();
-
-        robTopsEpicNode->setRotation(rot);
-        m_shader->setUniformLocationWith2f(m_fields->m_camRotUniform,
-            std::cos(rot * (std::numbers::pi_v<float> / 180.f)),
-            std::sin(rot * (std::numbers::pi_v<float> / 180.f))
-        );
+                auto res = ShaderLayer::prepareTargetContainer();
+        m_shader->setUniformLocationWith2f(m_fields->m_camRotUniform, 1.f, 0.f);    
 
         m_state.m_pixelateTargetX = savedX;
         m_state.m_pixelateTargetY = savedY;
